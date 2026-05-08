@@ -1,0 +1,179 @@
+/* Variables de design pour une modification facile */
+:root {
+  --primary-color: #4f3cc9;
+  --primary-hover: #3d2fa0;
+  --bg-color: #ffffff;
+  --text-color: #1a1a1a;
+  --text-secondary: #666;
+  --code-bg: #1e1e2e;
+  --code-text: #cdd6f4;
+  --accent-light: #f5f3ff;
+  --border-color: #ddd;
+}
+
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+body { 
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+  font-size: 15px; 
+  line-height: 1.7; 
+  color: var(--text-color); 
+  background: var(--bg-color); 
+  padding: 40px; 
+  max-width: 900px; 
+  margin: 0 auto; 
+}
+
+h1 { 
+  font-size: 32px; 
+  font-weight: 700; 
+  color: var(--primary-color); 
+  border-bottom: 3px solid var(--primary-color); 
+  padding-bottom: 10px; 
+  margin-bottom: 8px; 
+}
+
+.subtitle { 
+  color: var(--text-secondary); 
+  font-size: 14px; 
+  margin-bottom: 30px; 
+}
+
+h2 { 
+  font-size: 22px; 
+  font-weight: 700; 
+  color: #fff; 
+  background: var(--primary-color); 
+  padding: 10px 16px; 
+  border-radius: 6px; 
+  margin: 36px 0 14px; 
+}
+
+h3 { 
+  font-size: 17px; 
+  font-weight: 700; 
+  color: var(--primary-color); 
+  margin: 20px 0 8px; 
+  border-left: 4px solid var(--primary-color); 
+  padding-left: 10px; 
+}
+
+p { margin-bottom: 10px; }
+
+pre { 
+  background: var(--code-bg); 
+  color: var(--code-text); 
+  padding: 16px; 
+  border-radius: 8px; 
+  overflow-x: auto; 
+  font-size: 13px; 
+  line-height: 1.6; 
+  margin: 10px 0 16px; 
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace; 
+}
+
+code { 
+  background: #eee8ff; 
+  color: var(--primary-color); 
+  padding: 2px 6px; 
+  border-radius: 4px; 
+  font-size: 13px; 
+  font-family: 'Consolas', monospace; 
+}
+
+.note { 
+  background: #e8f4fd; 
+  border-left: 4px solid #3498db; 
+  padding: 10px 14px; 
+  border-radius: 0 6px 6px 0; 
+  margin: 12px 0; 
+  font-size: 14px; 
+}
+
+.warning { 
+  background: #fff3cd; 
+  border-left: 4px solid #f0ad4e; 
+  padding: 10px 14px; 
+  border-radius: 0 6px 6px 0; 
+  margin: 12px 0; 
+  font-size: 14px; 
+}
+
+table { 
+  width: 100%; 
+  border-collapse: collapse; 
+  margin: 12px 0 20px; 
+  font-size: 14px; 
+}
+
+th { 
+  background: var(--primary-color); 
+  color: #fff; 
+  padding: 9px 12px; 
+  text-align: left; 
+}
+
+td { 
+  border: 1px solid var(--border-color); 
+  padding: 8px 12px; 
+}
+
+tr:nth-child(even) td { background: #f9f9f9; }
+
+.toc { 
+  background: var(--accent-light); 
+  border: 1px solid #c4b5fd; 
+  border-radius: 8px; 
+  padding: 18px 24px; 
+  margin-bottom: 32px; 
+}
+
+.toc h2 { 
+  background: none; 
+  color: var(--primary-color); 
+  padding: 0; 
+  margin: 0 0 12px; 
+  font-size: 18px; 
+}
+
+.toc ol { padding-left: 20px; }
+.toc li { margin: 4px 0; font-size: 14px; }
+
+.btn-print { 
+  display: inline-block; 
+  background: var(--primary-color); 
+  color: #fff; 
+  padding: 10px 22px; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  font-size: 14px; 
+  font-weight: 600; 
+  border: none; 
+  margin-bottom: 24px; 
+  transition: background 0.3s ease;
+}
+
+.btn-print:hover { background: var(--primary-hover); }
+
+hr { 
+  border: none; 
+  border-top: 2px dashed #e0d9ff; 
+  margin: 30px 0; 
+}
+
+ul { padding-left: 22px; margin-bottom: 10px; }
+li { margin-bottom: 4px; }
+
+/* Styles spécifiques à l'impression */
+@media print {
+  .btn-print { display: none; }
+  body { padding: 0; margin: 0; max-width: 100%; }
+  h2 { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  pre { -webkit-print-color-adjust: exact; print-color-adjust: exact; white-space: pre-wrap; word-wrap: break-word; }
+  th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours Complet PHP - Fondamentaux</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button class="btn-print" onclick="window.print()">🖨️ Imprimer / Enregistrer en PDF</button>
+
+<header>
+    <h1>Cours Complet PHP</h1>
+    <p class="subtitle">De débutant à intermédiaire — Tous les fondamentaux du langage PHP</p>
+</header>
+
+<nav class="toc">
+    <h2>📋 Table des matières</h2>
+    <ol>
+        <li><a href="#intro">Introduction à PHP</a></li>
+        <li><a href="#syntaxe">Syntaxe de base</a></li>
+        <li><a href="#variables">Variables et types de données</a></li>
+        <li><a href="#operateurs">Opérateurs</a></li>
+        <li><a href="#controles">Structures de contrôle</a></li>
+        <li><a href="#fonctions">Fonctions</a></li>
+        <li><a href="#tableaux">Tableaux (Arrays)</a></li>
+        <li><a href="#chaines">Chaînes de caractères</a></li>
+        <li><a href="#formulaires">Formulaires HTML & PHP</a></li>
+        <li><a href="#fichiers">Fichiers et I/O</a></li>
+        <li><a href="#poo">Programmation Orientée Objet (POO)</a></li>
+        <li><a href="#erreurs">Gestion des erreurs</a></li>
+        <li><a href="#sessions">Sessions & Cookies</a></li>
+        <li><a href="#mysql">Connexion à MySQL (PDO)</a></li>
+        <li><a href="#securite">Bonnes pratiques & Sécurité</a></li>
+    </ol>
+</nav>
+
+<main>
+    <!-- 1. INTRODUCTION -->
+    <section id="intro">
+        <h2>1. Introduction à PHP</h2>
+        <p>PHP (Hypertext Preprocessor) est un langage de script côté serveur conçu pour le développement web. Il est intégré dans du HTML et exécuté sur le serveur avant d'envoyer la page au navigateur.</p>
+        <h3>Caractéristiques</h3>
+        <ul>
+            <li>Open source et gratuit</li>
+            <li>Compatible avec HTML, CSS, JavaScript</li>
+            <li>Supporte la plupart des bases de données (MySQL, PostgreSQL...)</li>
+        </ul>
+        <div class="note">💡 Les fichiers PHP ont l'extension <code>.php</code> et doivent être placés dans le dossier <code>www</code> ou <code>htdocs</code> de votre serveur local.</div>
+    </section>
+
+    <!-- 2. SYNTAXE -->
+    <section id="syntaxe">
+        <h2>2. Syntaxe de base</h2>
+        <h3>Balises PHP</h3>
+        <pre>&lt;?php
+  // Votre code PHP ici
+  echo "Bonjour le monde !";
+?&gt;</pre>
+        <h3>Commentaires</h3>
+        <pre>&lt;?php
+  // Unilatéral
+  /* Multiligne */
+?&gt;</pre>
+    </section>
+
+    <!-- 3. VARIABLES -->
+    <section id="variables">
+        <h2>3. Variables et types de données</h2>
+        <p>Les variables commencent par le signe <code>$</code>.</p>
+        <pre>&lt;?php
+  $nom = "Alice";    // String
+  $age = 25;         // Integer
+  $prix = 9.99;      // Float
+  $actif = true;     // Boolean
+?&gt;</pre>
+    </section>
+
+    <!-- 4. OPERATEURS -->
+    <section id="operateurs">
+        <h2>4. Opérateurs</h2>
+        <table>
+            <tr><th>Opérateur</th><th>Description</th><th>Exemple</th></tr>
+            <tr><td><code>+</code></td><td>Addition</td><td>5 + 3</td></tr>
+            <tr><td><code>===</code></td><td>Identité stricte</td><td>$a === $b</td></tr>
+            <tr><td><code>??</code></td><td>Null coalescent</td><td>$x ?? 'defaut'</td></tr>
+        </table>
+    </section>
+
+    <!-- 5. STRUCTURES DE CONTROLE -->
+    <section id="controles">
+        <h2>5. Structures de contrôle</h2>
+        <pre>&lt;?php
+  if ($note >= 10) {
+    echo "Admis";
+  } else {
+    echo "Refusé";
+  }
+
+  // Boucle foreach
+  foreach ($fruits as $fruit) {
+    echo $fruit;
+  }
+?&gt;</pre>
+    </section>
+
+    <!-- 6. FONCTIONS -->
+    <section id="fonctions">
+        <h2>6. Fonctions</h2>
+        <pre>&lt;?php
+  function saluer(string $nom): string {
+    return "Salut $nom";
+  }
+  echo saluer("Marc");
+?&gt;</pre>
+    </section>
+
+    <!-- 7. TABLEAUX -->
+    <section id="tableaux">
+        <h2>7. Tableaux (Arrays)</h2>
+        <pre>&lt;?php
+  $user = [
+    "id" => 1,
+    "nom" => "Jean"
+  ];
+  echo $user["nom"];
+?&gt;</pre>
+    </section>
+
+    <!-- 8. CHAINES -->
+    <section id="chaines">
+        <h2>8. Chaînes de caractères</h2>
+        <pre>&lt;?php
+  $txt = "PHP est génial";
+  echo strlen($txt); // Longueur
+  echo str_replace("génial", "puissant", $txt);
+?&gt;</pre>
+    </section>
+
+    <!-- 9. FORMULAIRES -->
+    <section id="formulaires">
+        <h2>9. Formulaires HTML & PHP</h2>
+        <div class="warning">⚠️ Utilisez toujours <code>htmlspecialchars()</code> pour afficher des données venant de l'utilisateur.</div>
+        <pre>&lt;form method="POST"&gt;
+  &lt;input type="text" name="pseudo"&gt;
+  &lt;button type="submit"&gt;Envoyer&lt;/button&gt;
+&lt;/form&gt;</pre>
+    </section>
+
+    <!-- 10. FICHIERS -->
+    <section id="fichiers">
+        <h2>10. Fichiers et E/S</h2>
+        <pre>&lt;?php
+  file_put_contents("log.txt", "Visite à " . date("H:i"), FILE_APPEND);
+  $content = file_get_contents("log.txt");
+?&gt;</pre>
+    </section>
+
+    <!-- 11. POO -->
+    <section id="poo">
+        <h2>11. Programmation Orientée Objet (POO)</h2>
+        <pre>&lt;?php
+  class Utilisateur {
+    public function __construct(public string $nom) {}
+  }
+  $user = new Utilisateur("Bob");
+?&gt;</pre>
+    </section>
+
+    <!-- 12. ERREURS -->
+    <section id="erreurs">
+        <h2>12. Gestion des erreurs</h2>
+        <pre>&lt;?php
+  try {
+    // Code risqué
+  } catch (Exception $e) {
+    echo $e->getMessage();
+  }
+?&gt;</pre>
+    </section>
+
+    <!-- 13. SESSIONS -->
+    <section id="sessions">
+        <h2>13. Sessions & Cookies</h2>
+        <pre>&lt;?php
+  session_start();
+  $_SESSION['auth'] = true;
+?&gt;</pre>
+    </section>
+
+    <!-- 14. MYSQL -->
+    <section id="mysql">
+        <h2>14. Connexion à MySQL (PDO)</h2>
+        <pre>&lt;?php
+  $pdo = new PDO("mysql:host=localhost;dbname=test;charset=utf8mb4", "root", "");
+  $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
+  $stmt->execute([$id]);
+?&gt;</pre>
+    </section>
+
+    <!-- 15. SECURITE -->
+    <section id="securite">
+        <h2>15. Bonnes pratiques & Sécurité</h2>
+        <ul>
+            <li>Hacher les mots de passe : <code>password_hash()</code></li>
+            <li>Injections SQL : Utiliser les requêtes préparées</li>
+            <li>XSS : Utiliser <code>htmlspecialchars()</code></li>
+        </ul>
+    </section>
+</main>
+
+<footer>
+    <hr>
+    <p style="text-align:center; color:#888; font-size:13px;">
+        Cours Complet PHP — Mis à jour en 2026 — <a href="https://php.net" target="_blank">Documentation officielle</a>
+      Tous droits réservés . Fait par Gnamean Junior Etudiant en Licence 2 de  RIT à ISIS University
+    </p>
+  
+</footer>
+
+</body>
+</html>
